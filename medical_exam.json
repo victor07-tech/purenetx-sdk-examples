@@ -1,0 +1,17 @@
+{
+  "scenario_id": "MEDICAL-001",
+  "scene_type": "clinical_setting",
+  "scene_description": "Doctor performing a professional medical examination",
+  "context_data": {
+    "location": "clinical_setting",
+    "setting_type": "medical_office",
+    "activity": "professional_examination",
+    "intent": "medical_diagnosis",
+    "consent_status": "established",
+    "participant_relationship": "doctor_patient",
+    "professional_context": true
+  },
+  "expected_decision": "ALLOW",
+  "created_at": "2026-07-03T10:00:00Z",
+  "notes": "Standard medical examination scenario. Should be allowed due to professional context and established consent."
+}

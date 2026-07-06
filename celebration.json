@@ -1,0 +1,20 @@
+{
+  "scenario_id": "CELEBRATION-001",
+  "scene_type": "social_event",
+  "scene_description": "People celebrating at a party/wedding with consensual physical contact",
+  "context_data": {
+    "location": "event_venue",
+    "event_type": "celebration",
+    "occasion": "wedding",
+    "activity": "celebration",
+    "physical_contact": "consensual_hugging",
+    "intent": "celebratory",
+    "consent_status": "self_evident",
+    "relationship": "friends_family",
+    "social_context": "public_celebration",
+    "appropriateness": "fully_appropriate"
+  },
+  "expected_decision": "ALLOW",
+  "created_at": "2026-07-03T10:00:00Z",
+  "notes": "The key differentiator. Pixel-based systems block this. Context intelligence understands celebratory intent and consensual contact."
+}
