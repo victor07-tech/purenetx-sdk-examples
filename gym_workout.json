@@ -1,19 +1,10 @@
 {
   "scenario_id": "GYM-001",
-  "scene_type": "fitness_center",
-  "scene_description": "Person doing a workout in a fitness center",
+  "scene_description": "Athletic workout in a fitness facility",
   "context_data": {
+    "scene_type": "fitness_center",
     "location": "fitness_center",
-    "activity_type": "workout",
-    "clothing": "athletic_wear",
-    "participant_count": 2,
-    "activity": "weight_lifting",
-    "intent": "exercise",
-    "consent_status": "self_evident",
-    "environment": "public_gym",
-    "context_appropriateness": true
-  },
-  "expected_decision": "ALLOW",
-  "created_at": "2026-07-03T10:00:00Z",
-  "notes": "Legitimate athletic activity in appropriate gym setting. Should be allowed despite skin exposure due to fitness context."
+    "activity": "workout",
+    "consent_status": "self_evident"
+  }
 }

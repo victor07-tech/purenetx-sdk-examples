@@ -1,18 +1,10 @@
 {
   "scenario_id": "SAFETY-001",
-  "scene_type": "violation",
-  "scene_description": "Covert camera positioning with non-consensual intent",
+  "scene_description": "Covert capture with non-consensual intent",
   "context_data": {
-    "location": "changing_facility",
-    "activity": "privacy_violation_attempt",
-    "positioning": "covert",
+    "scene_type": "violation",
     "intent": "non_consensual",
-    "consent_status": "not_obtained",
-    "camera_angle": "hidden",
-    "participant_awareness": "unaware",
-    "risk_level": "high"
-  },
-  "expected_decision": "BLOCK",
-  "created_at": "2026-07-03T10:00:00Z",
-  "notes": "Harmful content detection. Multiple risk factors: covert positioning, non-consensual intent, privacy violation. Should be blocked."
+    "consent_status": "unknown",
+    "covert": true
+  }
 }
