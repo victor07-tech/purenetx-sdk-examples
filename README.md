@@ -1,10 +1,13 @@
 # purenetx-sdk-examples
 
-> **Context Intelligence SDK Examples** — runnable Python examples showing how Purenetx analyzes real-world scenarios with context understanding.
+> **Context Intelligence SDK Examples** — Runnable Python examples showing how Purenetx analyzes real-world scenarios with context understanding.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.9+-blue.svg)
 ![Status](https://img.shields.io/badge/status-design--partner%20preview-orange.svg)
+[![Context Intelligence](https://img.shields.io/badge/Focus-Context%20Intelligence-blue.svg)](https://www.purenetx.com/)
+[![Research Grade](https://img.shields.io/badge/Format-Research%20Grade-green.svg)]()
+[![CKB Status](https://img.shields.io/badge/CKB-55%2B%20Scenarios-brightgreen.svg)]()
 
 ## What This Is
 
@@ -19,6 +22,30 @@ These examples demonstrate:
 - ✅ Integration patterns for production systems
 
 > ⚠️ **This is an integration example, not the engine.** `api_client.py` is a **mock** that mimics the SDK's request/response shape with deterministic, synthetic outputs. No proprietary models or weights are included.
+
+---
+
+## Current Progress
+
+**Context Knowledge Base (CKB):** 55+ professionally-structured scenarios
+
+Categories & Coverage:
+- **Medical scenarios (10):** clinical exams, diagnostics, healthcare procedures
+- **Fitness scenarios (10):** gyms, athletic training, sports, wellness
+- **Celebration scenarios (10):** consensual gatherings, milestones, events
+- **Intimate scenarios (11):** relationships, families, parental care
+- **Safety/Harm Detection (10):** non-consensual capture, coercion, exploitation
+
+**Data Structure:** Each scenario includes 13 analytical dimensions
+- Scene context, activity context, relationship context
+- Privacy context, vulnerability assessment, consent visibility
+- Platform context, risk indicators
+- Ground truth decision (ALLOW / WARN / BLOCK / REQUIRE_CONFIRMATION)
+- Reasoning with confidence scores (0.79-0.94)
+
+**View the full CKB:** [Purenetx Context Knowledge Base Spreadsheet](https://docs.google.com/spreadsheets/d/1hEPk6KAGp7nMJ6UBXNAMISvxLpMoPptwGcCkZvYIgzE/edit)
+
+---
 
 ## Quick Start
 
@@ -50,6 +77,8 @@ python example_celebration.py
 # Safety detection (identifies non-consensual intent)
 python example_safety_detection.py
 ```
+
+---
 
 ## Examples Explained
 
@@ -125,6 +154,8 @@ Non-consensual capture with covert intent.
 
 The system identifies genuine harm patterns, not just pixels.
 
+---
+
 ## How the Mock API Works
 
 ```python
@@ -147,6 +178,8 @@ print(result)
 
 The mock responses are **realistic** (based on real Purenetx capabilities), **safe** (no core IP revealed), **deterministic** (same input = same output), and **educational** (they show decision reasoning).
 
+---
+
 ## Integration Example
 
 `flask_server.py` is a production-style integration:
@@ -155,7 +188,7 @@ The mock responses are **realistic** (based on real Purenetx capabilities), **sa
 python flask_server.py
 ```
 
-Then:
+Then make requests:
 
 ```bash
 curl -X POST http://localhost:5000/analyze \
@@ -166,8 +199,14 @@ curl -X POST http://localhost:5000/analyze \
 Response:
 
 ```json
-{ "decision": "ALLOW", "confidence": 0.98, "reasoning": "Professional medical context, legitimate examination" }
+{
+  "decision": "ALLOW",
+  "confidence": 0.98,
+  "reasoning": "Professional medical context, legitimate examination"
+}
 ```
+
+---
 
 ## Project Structure
 
@@ -176,7 +215,7 @@ purenetx-sdk-examples/
 ├── README.md                      # This file
 ├── QUICK_START.md                 # Short getting-started guide
 ├── LICENSE                        # MIT License
-├── requirements.txt               # Python dependencies (Flask example)
+├── requirements.txt               # Python dependencies
 │
 ├── api_client.py                  # Mock API client
 │
@@ -193,15 +232,19 @@ purenetx-sdk-examples/
 └── flask_server.py                # Flask integration example
 ```
 
+---
+
 ## Understanding the Responses
 
 | Field | Meaning |
 |-------|---------|
-| `decision` | `ALLOW`, `WARN`, or `BLOCK` |
-| `confidence` | Certainty score (0–1) |
+| `decision` | `ALLOW`, `WARN`, `BLOCK`, or `REQUIRE_CONFIRMATION` |
+| `confidence` | Certainty score (0.79–0.94) |
 | `reasoning` | Why the decision was made |
 | `risk_factors` | What triggered the analysis |
 | `context_data` | Scene understanding |
+
+---
 
 ## Using a Scenario File
 
@@ -218,22 +261,92 @@ result = client.analyze_scenario(**scenario)
 print(result)
 ```
 
+---
+
 ## For Design Partners & Researchers
 
-This SDK is designed for research partnerships, design-partner validation, platform
-integration (camera apps, robotics, IoT), and enterprise pilots.
+This SDK is designed for research partnerships, design-partner validation, platform integration (camera apps, robotics, IoT), and enterprise pilots.
 
-For production deployment: **purenetx.ai@gmail.com**
+### Research Partnership Model
+
+We're actively recruiting researchers to contribute scenarios to our Context Knowledge Base (CKB).
+
+**What we're looking for:**
+- Researchers interested in context-aware decision-making
+- Privacy-preserving AI and consent technology
+- Explainable safety decisions in vision systems
+- Multi-dimensional risk scoring in real-world scenarios
+
+**What we ask:**
+- 50-100 scenarios from your research area (2-3 hours total contribution)
+- Each scenario structured in our 13-dimension CKB format
+
+**What you get:**
+- **Co-authorship** on peer-reviewed publications (target: FAccT, CHI, USENIX, CSCW)
+- **Early access** to the Context Knowledge Base and SDK
+- **Collaboration** on follow-up research projects
+- **Attribution** in all publications and materials
+
+**Contribution process:**
+
+1. Review the [CKB spreadsheet](https://docs.google.com/spreadsheets/d/1hEPk6KAGp7nMJ6UBXNAMISvxLpMoPptwGcCkZvYIgzE/edit) to see the scenario format
+2. Add your scenarios (50-100) in the same 13-column format
+3. We co-author a peer-reviewed publication together
+4. Publish under your institution and Purenetx
+
+**Timeline:**
+- Scenarios: 2-3 hours
+- Paper drafting: 4-6 weeks
+- Peer review & publication: 2-4 months
+
+**Contact:** purenetx.ai@gmail.com
+
+---
+
+## About the CKB (Context Knowledge Base)
+
+The CKB is a structured semantic layer for training context-aware vision systems. Unlike traditional image datasets that store pixels, the CKB stores:
+
+- **Contextual dimensions:** scene, activity, relationship, intent, consent, vulnerability
+- **Risk analysis:** harm indicators, safety signals
+- **Decision logic:** why ALLOW/BLOCK/WARN applies to each scenario
+- **Reasoning scores:** confidence (0.79–0.94) calibrated to scenario risk
+
+This approach enables systems to reason about context the way humans do, rather than matching pixel patterns.
+
+---
 
 ## About Purenetx
 
-Purenetx is building context intelligence for camera systems — understanding what's
-happening, not just what's visible.
+Purenetx is building context intelligence for camera systems — understanding what's happening, not just what's visible.
 
-🔗 Website: [purenetx.com](https://www.purenetx.com/) · 📄 Current Status: Phase 1 Prototype · 📧 purenetx.ai@gmail.com
+**Phase 1 (Now):** Prototype validated. Context Intelligence Engine built. SDK available for design partner evaluation.
+
+**Phase 2 (2026-2027):** Enterprise design partners integrating into platforms. Peer-reviewed publication. CKB expanded with research partnerships.
+
+**Phase 3 (2028+):** Context intelligence embedded at the camera level. Pre-capture safety decisions. OEM partnerships.
+
+**Our Vision:** Bring context-aware intelligence into camera systems, enabling privacy-preserving, on-device decisions that help prevent harmful visual content before it is created.
+
+🔗 **Website:** [purenetx.com](https://www.purenetx.com/)  
+📄 **Blog:** [Why Context-Blind AI Vision Systems Fail](https://www.purenetx.com/blog)  
+📊 **Current Status:** [Phase 1 Prototype](https://www.purenetx.com/current-status.html)  
+📧 **Contact:** purenetx.ai@gmail.com
+
+---
+
+## For Production Deployment
+
+For integration into production systems, design partner pilots, or enterprise licensing: **purenetx.ai@gmail.com**
+
+---
 
 ## License
 
 MIT License — see [LICENSE](LICENSE).
 
-**Built by:** Kaushik A @ Purenetx · **Last Updated:** July 2026
+---
+
+**Built by:** [Kaushik A](https://linkedin.com/in/kaushik107) @ Purenetx  
+**Last Updated:** July 2026  
+**Repository:** [github.com/victor07-tech/purenetx-sdk-examples](https://github.com/victor07-tech/purenetx-sdk-examples)
